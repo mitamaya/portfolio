@@ -4,7 +4,7 @@ window.PORTFOLIO_DATA = {
   "profile": {
     "name": "寝キト",
     "nameSub": "（みたまやきと）",
-    "avatar": "images/icon.jpg",
+    "avatar": "icon.jpg",
     "bio": "Illustrator / Live2D Modeler / Streamer\n印象的なライティングと空気感の演出を軸に、一目で世界観が伝わるビジュアル設計・制作をしています。\nご依頼は各サイト、またはXのDM・メールよりご相談ください。\nMail : k.mitamaya@gmail.com"
   },
   "links": [
@@ -52,100 +52,100 @@ window.PORTFOLIO_DATA = {
   "marquee": [
     {
       "type": "image",
-      "src": "images/work_21.jpg"
+      "src": "work_21.jpg"
     },
     {
       "type": "video",
-      "src": "images/work_22.mp4"
+      "src": "work_22.mp4"
     },
     {
       "type": "image",
-      "src": "images/work_15.jpg"
+      "src": "work_15.jpg"
     },
     {
       "type": "image",
-      "src": "images/work_18.jpg"
+      "src": "work_18.jpg"
     },
     {
       "type": "image",
-      "src": "images/work_17.jpg"
+      "src": "work_17.jpg"
     },
     {
       "type": "image",
-      "src": "images/work_14.jpg"
+      "src": "work_14.jpg"
     }
   ],
   "illustrations": [
     {
       "title": "和琳わと様",
       "meta": "2026-1 / X(DM)",
-      "src": "images/work_15.jpg",
+      "src": "work_15.jpg",
       "extra": false
     },
     {
       "title": "柏様",
       "meta": "2026-2 / X(DM)",
-      "src": "images/work_17.jpg",
+      "src": "work_17.jpg",
       "extra": false
     },
     {
       "title": "ゼノン・ルー様",
       "meta": "2026-9 / ココナラ",
-      "src": "images/work_21.jpg",
+      "src": "work_21.jpg",
       "extra": false
     },
     {
       "title": "綿神メリー様",
       "meta": "2026-3 / X(DM)",
-      "src": "images/work_18.jpg",
+      "src": "work_18.jpg",
       "extra": false
     },
     {
       "title": "森野こけこ様",
       "meta": "2026-8 / ココナラ",
-      "src": "images/work_20.jpg",
+      "src": "work_20.jpg",
       "extra": false
     },
     {
       "title": "ファンアートのご依頼",
       "meta": "2025-6 / Skeb",
-      "src": "images/work_13.jpg",
+      "src": "work_13.jpg",
       "extra": false
     },
     {
       "title": "月宮希紡様",
       "meta": "2026-1 / X(DM)",
-      "src": "images/work_14.jpg",
+      "src": "work_14.jpg",
       "extra": false
     },
     {
       "title": "希翠ふぅ様",
       "meta": "2026-3 / X(DM)",
-      "src": "images/work_16.jpg",
+      "src": "work_16.jpg",
       "extra": true
     },
     {
       "title": "凪雨みと様",
       "meta": "2026-4 / X(DM)",
-      "src": "images/work_23.jpg",
+      "src": "work_23.jpg",
       "extra": true
     },
     {
       "title": "九重える様",
       "meta": "2024-9 / Skeb",
-      "src": "images/work_11.jpg",
+      "src": "work_11.jpg",
       "extra": true
     },
     {
       "title": "セトア・ミュミュ様",
       "meta": "2026-03 / X(DM)",
-      "src": "images/work_19.jpg",
+      "src": "work_19.jpg",
       "extra": true
     },
     {
       "title": "鍵宮シエル様",
       "meta": "2024-6 / skeb",
-      "src": "images/work_6.jpg",
+      "src": "work_6.jpg",
       "extra": true
     }
   ],
@@ -153,7 +153,7 @@ window.PORTFOLIO_DATA = {
     {
       "title": "百合野あるす様",
       "meta": "2026 / nizimaセミオーダー・絵とモデリング担当",
-      "src": "images/work_22.mp4",
+      "src": "work_22.mp4",
       "extra": false,
       "wip": false,
       "wipEn": "In Progress",
