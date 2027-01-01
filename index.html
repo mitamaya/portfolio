@@ -97,8 +97,28 @@
 
     .live2d-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: start; }
     .live2d-grid .work-card { display: block; width: 100%; margin-bottom: 0; }
-    .live2d-thumb, .live2d-video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--accent-soft); display: block; }
-    .live2d-wip-box { width: 100%; aspect-ratio: 16 / 9; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+   .live2d-thumb,
+   .live2d-video {
+     width: 100%;
+     height: auto;
+     max-height: 520px; /* 縦長動画が長すぎるときの上限（不要なら削除可） */
+     object-fit: contain;
+     background: var(--accent-soft);
+     display: block;
+   }
+
+   .live2d-wip-box {
+     width: 100%;
+     min-height: 220px;
+     padding: 24px 16px;
+     background: var(--bg);
+     border-bottom: 1px solid var(--line);
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     gap: 6px;
+   }
     .wip-en { font-family: "Shippori Mincho", serif; font-size: 1rem; letter-spacing: 0.18em; color: var(--accent); }
     .wip-ja { font-size: 0.78rem; color: var(--text-sub); }
     @media (max-width: 768px) { .live2d-grid { grid-template-columns: 1fr; gap: 16px; } }
