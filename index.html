@@ -33,7 +33,6 @@
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-    /* オープニング */
     #intro-overlay {
       position: fixed; inset: 0; background: var(--bg); z-index: 9999;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
@@ -51,45 +50,25 @@
     #intro-overlay.is-expand .gauge-track { width: min(92vw, 760px); height: 2px; opacity: 0; }
     #intro-overlay.is-expand .loading-label, #intro-overlay.is-expand .intro-skip { opacity: 0; pointer-events: none; }
     .loading-label { font-family: "Shippori Mincho", serif; font-size: 0.82rem; letter-spacing: 0.22em; color: var(--text-sub); }
-    .intro-skip {
-      position: absolute; bottom: 24px; right: 24px; background: none; border: 1px solid var(--line);
-      border-radius: 999px; padding: 5px 14px; font-size: 0.75rem; color: var(--text-sub); cursor: pointer;
-    }
+    .intro-skip { position: absolute; bottom: 24px; right: 24px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 0.75rem; color: var(--text-sub); cursor: pointer; }
 
-    /* ヘッダー */
-    header {
-      position: relative; padding: 80px 0 40px; text-align: center;
-      border-bottom: 1px solid var(--line); background: #FFFFFF; overflow: hidden;
-    }
+    header { position: relative; padding: 80px 0 40px; text-align: center; border-bottom: 1px solid var(--line); background: #FFFFFF; overflow: hidden; }
     .hero-marquee {
       position: absolute; top: 16px; left: 0; width: 100%; overflow: hidden; opacity: 0.65; pointer-events: none;
       mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     }
-    .marquee-track { display: flex; align-items: center; gap: 0; width: max-content; animation: marqueeLeft 42s linear infinite; will-change: transform; }
+    .marquee-track { display: flex; align-items: center; width: max-content; animation: marqueeLeft 42s linear infinite; will-change: transform; }
     .marquee-track img, .marquee-track video { height: 240px; width: auto; margin-right: 18px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
     @media (max-width: 768px) { .marquee-track img, .marquee-track video { height: 140px; } }
     @keyframes marqueeLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
     .header-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; padding: 0 16px; }
-    .name-plate {
-      display: inline-block; padding: 8px 22px 10px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      box-shadow: 0 4px 18px rgba(58, 56, 53, 0.04); margin-bottom: 18px;
-    }
+    .name-plate { display: inline-block; padding: 8px 22px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(6px); box-shadow: 0 4px 18px rgba(58, 56, 53, 0.04); margin-bottom: 18px; }
     .avatar-wrap { position: relative; width: 104px; height: 104px; margin: 0 auto 14px; flex-shrink: 0; }
-    .avatar {
-      width: 104px; height: 104px; max-width: 104px; max-height: 104px; border-radius: 50%; object-fit: cover;
-      background: var(--accent-soft); border: 2px solid #FFFFFF; box-shadow: 0 8px 24px rgba(58, 56, 53, 0.08);
-      opacity: 0; transform: translateY(28px) scale(0.94); will-change: transform, opacity;
-    }
+    .avatar { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; background: var(--accent-soft); border: 2px solid #FFFFFF; box-shadow: 0 8px 24px rgba(58, 56, 53, 0.08); opacity: 0; transform: translateY(28px) scale(0.94); }
     body.is-ready .avatar { animation: nameFadeBounce 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards; }
-    @keyframes nameFadeBounce {
-      0% { opacity: 0; transform: translateY(28px) scale(0.94); }
-      62% { opacity: 1; transform: translateY(-9px) scale(1.02); }
-      82% { opacity: 1; transform: translateY(3px) scale(0.99); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @keyframes nameFadeBounce { 0% { opacity: 0; transform: translateY(28px) scale(0.94); } 62% { opacity: 1; transform: translateY(-9px) scale(1.02); } 82% { opacity: 1; transform: translateY(3px) scale(0.99); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     .name { font-family: "Shippori Mincho", serif; font-size: 1.9rem; font-weight: 500; letter-spacing: 0.12em; margin-bottom: 2px; }
     .name-sub { font-size: 0.85rem; color: var(--text-sub); }
     .bio { max-width: 560px; margin: 0 auto 24px; font-size: 0.9rem; white-space: pre-line; }
@@ -97,12 +76,7 @@
     .link-btn { padding: 6px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.8rem; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
     .link-btn:hover { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-2px); }
 
-    /* タブ */
-    .tabs {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 18px 0 6px;
-      position: sticky; top: 0; background: rgba(250, 249, 247, 0.92); backdrop-filter: blur(8px);
-      z-index: 40; border-bottom: 1px solid var(--line);
-    }
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 18px 0 6px; position: sticky; top: 0; background: rgba(250, 249, 247, 0.92); backdrop-filter: blur(8px); z-index: 40; border-bottom: 1px solid var(--line); }
     .tab-btn { background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 6px 16px; font-size: 0.84rem; font-family: inherit; color: var(--text-sub); cursor: pointer; }
     .tab-btn.is-active { color: var(--text); background: var(--surface); border-color: var(--line); font-weight: 500; box-shadow: 0 2px 8px rgba(58, 56, 53, 0.04); }
 
@@ -111,13 +85,8 @@
     .section-title { font-family: "Shippori Mincho", serif; font-size: 1.3rem; font-weight: 500; letter-spacing: 0.1em; text-align: center; margin-bottom: 6px; }
     .section-lead { text-align: center; font-size: 0.84rem; color: var(--text-sub); margin-bottom: 32px; }
 
-    /* Masonry */
     .gallery-grid { column-count: 3; column-gap: 18px; }
-    .work-card {
-      display: inline-block; width: 100%; margin-bottom: 18px; break-inside: avoid; page-break-inside: avoid;
-      background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
-      cursor: pointer; transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
+    .work-card { display: inline-block; width: 100%; margin-bottom: 18px; break-inside: avoid; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); cursor: pointer; transition: transform 0.22s ease, box-shadow 0.22s ease; }
     .work-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(58, 56, 53, 0.08); }
     .work-card.is-wip { cursor: default; }
     .work-thumb { width: 100%; height: auto; object-fit: cover; background: var(--accent-soft); }
@@ -126,24 +95,18 @@
     .work-meta { font-size: 0.76rem; color: var(--text-sub); }
     @media (max-width: 768px) { .gallery-grid { column-count: 2; column-gap: 12px; } .work-card { margin-bottom: 12px; } }
 
-    /* Live2D 固定 */
     .live2d-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: start; }
     .live2d-grid .work-card { display: block; width: 100%; margin-bottom: 0; }
-    .live2d-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--accent-soft); display: block; }
-    .live2d-wip-box {
-      width: 100%; aspect-ratio: 16 / 9; background: var(--bg); border-bottom: 1px solid var(--line);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    }
+    .live2d-thumb, .live2d-video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--accent-soft); display: block; }
+    .live2d-wip-box { width: 100%; aspect-ratio: 16 / 9; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
     .wip-en { font-family: "Shippori Mincho", serif; font-size: 1rem; letter-spacing: 0.18em; color: var(--accent); }
     .wip-ja { font-size: 0.78rem; color: var(--text-sub); }
     @media (max-width: 768px) { .live2d-grid { grid-template-columns: 1fr; gap: 16px; } }
 
-    /* Coming Soon */
     .coming-soon-box { max-width: 720px; margin: 0 auto; padding: 56px 24px; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); text-align: center; }
     .coming-soon-en { font-family: "Shippori Mincho", serif; font-size: 1.45rem; font-weight: 500; letter-spacing: 0.22em; color: var(--accent); margin-bottom: 10px; }
     .coming-soon-ja { font-size: 0.86rem; color: var(--text-sub); line-height: 1.9; white-space: pre-line; }
 
-    /* 料金・テンプレ */
     .sub-tabs { display: flex; justify-content: center; gap: 10px; margin: 22px 0 28px; }
     .sub-tab-btn { padding: 8px 28px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 0.86rem; cursor: pointer; }
     .sub-tab-btn.is-active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); font-weight: 500; }
@@ -169,17 +132,15 @@
     .notes-list li { padding-left: 1.2em; text-indent: -1.2em; margin-bottom: 4px; }
     .notes-list li::before { content: "・"; color: var(--accent); }
 
-    /* More / Extra */
     body.view-all .is-extra { display: none !important; }
     body:not(.view-all) .more-wrap { display: none; }
     .more-wrap { text-align: center; margin-top: 28px; }
     .more-btn { display: inline-block; padding: 10px 32px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.85rem; letter-spacing: 0.08em; cursor: pointer; }
     .more-btn:hover { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-2px); }
 
-    /* モーダル */
     .modal { display: none; position: fixed; inset: 0; background: rgba(250, 249, 247, 0.95); z-index: 100; padding: 24px; align-items: center; justify-content: center; flex-direction: column; }
     .modal.active { display: flex; }
-    .modal img { max-height: 78vh; max-width: 92vw; border-radius: 6px; box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+    .modal img, .modal video { max-height: 78vh; max-width: 92vw; border-radius: 6px; box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
     .modal-caption { margin-top: 14px; text-align: center; font-size: 0.9rem; }
     .modal-close { position: absolute; top: 20px; right: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: 0.82rem; cursor: pointer; }
 
@@ -188,7 +149,6 @@
   </style>
 </head>
 <body class="view-all">
-
   <div id="intro-overlay">
     <div class="gauge-track"><div class="gauge-fill"></div></div>
     <div class="loading-label">LOADING</div>
@@ -196,15 +156,10 @@
   </div>
 
   <header>
-    <div class="hero-marquee" aria-hidden="true">
-      <div class="marquee-track" id="marquee-track"></div>
-    </div>
+    <div class="hero-marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
     <div class="container header-inner">
       <div class="avatar-wrap"><img id="avatar-img" src="" alt="" class="avatar"></div>
-      <div class="name-plate">
-        <h1 class="name" id="profile-name"></h1>
-        <p class="name-sub" id="profile-name-sub"></p>
-      </div>
+      <div class="name-plate"><h1 class="name" id="profile-name"></h1><p class="name-sub" id="profile-name-sub"></p></div>
       <p class="bio" id="profile-bio"></p>
       <div class="links" id="profile-links"></div>
     </div>
@@ -236,10 +191,7 @@
     <section id="shop" data-category="shop">
       <h2 class="section-title">既製品販売（BOOTH・nizima）</h2>
       <p class="section-lead" id="shop-lead"></p>
-      <div class="coming-soon-box">
-        <div class="coming-soon-en" id="shop-en"></div>
-        <p class="coming-soon-ja" id="shop-ja"></p>
-      </div>
+      <div class="coming-soon-box"><div class="coming-soon-en" id="shop-en"></div><p class="coming-soon-ja" id="shop-ja"></p></div>
     </section>
 
     <section id="estimate" data-category="estimate" style="border-bottom: none;">
@@ -255,9 +207,9 @@
 
   <footer><p id="footer-copy"></p></footer>
 
-  <div class="modal" id="modal" onclick="if(event.target.id==='modal')this.classList.remove('active')">
-    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('active')">とじる</button>
-    <img id="modal-img" src="" alt="">
+  <div class="modal" id="modal" onclick="if(event.target.id==='modal')closeModal()">
+    <button class="modal-close" onclick="closeModal()">とじる</button>
+    <div id="modal-media"></div>
     <div class="modal-caption">
       <strong id="modal-title"></strong>
       <div id="modal-meta" style="color: var(--text-sub); font-size: 0.8rem;"></div>
@@ -267,54 +219,78 @@
   <script src="data.js"></script>
   <script>
     const D = window.PORTFOLIO_DATA || {};
+    function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+    function isVideoSrc(src) { return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(src || "")); }
+    function attachFallback(el) {
+      const handleError = () => {
+        if (el.dataset.fbDone) return;
+        el.dataset.fbDone = "1";
+        const src = el.getAttribute("src") || "";
+        let nextSrc = "";
+        if (src.startsWith("images/")) nextSrc = src.slice(7);
+        else if (src.startsWith("videos/")) nextSrc = src.slice(7);
+        if (!nextSrc) return;
+        el.src = nextSrc;
+        if (el.tagName === "VIDEO") {
+          el.load();
+          el.play().catch(() => {});
+        }
+      };
+      el.addEventListener("error", handleError);
+      if (el.tagName === "VIDEO") {
+        const source = el.querySelector("source");
+        if (source) source.addEventListener("error", handleError);
+      }
+    }
 
     function renderSite() {
       document.title = D.siteTitle || "ポートフォリオ";
       const p = D.profile || {};
       const avatar = document.getElementById("avatar-img");
-      avatar.src = p.avatar || "";
-      avatar.alt = (p.name || "") + "のアイコン";
+      avatar.src = p.avatar || ""; avatar.alt = (p.name || "") + "のアイコン"; attachFallback(avatar);
       document.getElementById("profile-name").textContent = p.name || "";
       document.getElementById("profile-name-sub").textContent = p.nameSub || "";
       document.getElementById("profile-bio").textContent = p.bio || "";
       document.getElementById("footer-copy").textContent = D.copyright || "";
 
-      const linksEl = document.getElementById("profile-links");
-      linksEl.innerHTML = (D.links || []).map(l =>
+      document.getElementById("profile-links").innerHTML = (D.links || []).map(l =>
         `<a href="${esc(l.url)}" target="_blank" rel="noopener" class="link-btn">${esc(l.label)}</a>`
       ).join("");
 
       const makeMarqueeSet = () => (D.marquee || []).map(m =>
-        m.type === "video"
-          ? `<video src="${esc(m.src)}" autoplay loop muted playsinline preload="metadata"></video>`
-          : `<img src="${esc(m.src)}" alt="">`
+        m.type === "video" ? `<video src="${esc(m.src)}" autoplay loop muted playsinline preload="metadata"></video>` : `<img src="${esc(m.src)}" alt="">`
       ).join("");
       const track = document.getElementById("marquee-track");
       track.innerHTML = makeMarqueeSet() + makeMarqueeSet();
+      track.querySelectorAll("img, video").forEach(el => {
+        attachFallback(el);
+        if (el.tagName === "VIDEO") { el.muted = true; el.play().catch(() => {}); }
+      });
 
       const illustEl = document.getElementById("illust-grid");
       illustEl.innerHTML = (D.illustrations || []).map(w => `
-        <article class="work-card ${w.extra ? "is-extra" : ""}" onclick="openModal(this)">
+        <article class="work-card ${w.extra ? "is-extra" : ""}" onclick="openModalFromData('image', '${esc(w.src)}', '${esc(w.title)}', '${esc(w.meta)}')">
           <img src="${esc(w.src)}" alt="${esc(w.title)}" class="work-thumb">
-          <div class="work-info">
-            <h3 class="work-title">${esc(w.title)}</h3>
-            <p class="work-meta">${esc(w.meta)}</p>
-          </div>
-        </article>`
-      ).join("");
+          <div class="work-info"><h3 class="work-title">${esc(w.title)}</h3><p class="work-meta">${esc(w.meta)}</p></div>
+        </article>`).join("");
+      illustEl.querySelectorAll("img").forEach(attachFallback);
 
       const l2dEl = document.getElementById("live2d-grid");
-      l2dEl.innerHTML = (D.live2d || []).map(w => `
-        <article class="work-card ${w.wip ? "is-wip" : ""} ${w.extra ? "is-extra" : ""}" ${w.wip ? "" : 'onclick="openModal(this)"'}>
-          ${w.wip
-            ? `<div class="live2d-wip-box"><span class="wip-en">${esc(w.wipEn || "In Progress")}</span><span class="wip-ja">${esc(w.wipJa || "")}</span></div>`
-            : `<img src="${esc(w.src)}" alt="${esc(w.title)}" class="live2d-thumb">`}
-          <div class="work-info">
-            <h3 class="work-title">${esc(w.title)}</h3>
-            <p class="work-meta">${esc(w.meta)}</p>
-          </div>
-        </article>`
-      ).join("");
+      l2dEl.innerHTML = (D.live2d || []).map(w => {
+        const asVideo = w.mediaType === "video" || isVideoSrc(w.src);
+        const loopAttr = w.loop === false ? "" : "loop";
+        const mediaHtml = w.wip
+          ? `<div class="live2d-wip-box"><span class="wip-en">${esc(w.wipEn || "In Progress")}</span><span class="wip-ja">${esc(w.wipJa || "")}</span></div>`
+          : asVideo
+            ? `<video src="${esc(w.src)}" class="live2d-video" autoplay ${loopAttr} muted playsinline preload="metadata"></video>`
+            : `<img src="${esc(w.src)}" alt="${esc(w.title)}" class="live2d-thumb">`;
+        const clickAttr = w.wip ? "" : `onclick="openModalFromData('${asVideo ? "video" : "image"}', '${esc(w.src)}', '${esc(w.title)}', '${esc(w.meta)}', ${w.loop !== false})"`;
+        return `<article class="work-card ${w.wip ? "is-wip" : ""} ${w.extra ? "is-extra" : ""}" ${clickAttr}>${mediaHtml}<div class="work-info"><h3 class="work-title">${esc(w.title)}</h3><p class="work-meta">${esc(w.meta)}</p></div></article>`;
+      }).join("");
+      l2dEl.querySelectorAll("img, video").forEach(el => {
+        attachFallback(el);
+        if (el.tagName === "VIDEO") { el.muted = true; el.play().catch(() => {}); }
+      });
 
       const sh = D.shop || {};
       document.getElementById("shop-lead").textContent = sh.lead || "";
@@ -330,60 +306,31 @@
       const panel = document.getElementById("est-illust");
       panel.innerHTML = `
         <div class="sim-box">
-          <div class="sim-group">
-            <span class="sim-label">〇 基本料金</span>
-            <div class="sim-options">
-              ${(il.baseOptions || []).map((b, i) => `
-                <div class="sim-opt">
-                  <input type="radio" name="il-base" id="il-b${i}" value="${esc(b.label)}" data-price="${b.price}" ${i === 0 ? "checked" : ""}>
-                  <label for="il-b${i}">${esc(b.label)}（${Number(b.price).toLocaleString()}円）</label>
-                </div>`).join("")}
-            </div>
-          </div>
-          <div class="sim-group">
-            <span class="sim-label">〇 追加料金</span>
-            <div class="sim-options">
-              ${(il.addOptions || []).map((o, i) => `
-                <div class="sim-opt">
-                  <input type="checkbox" class="il-opt" id="il-o${i}" value="${esc(o.label)}" data-price="${o.price}">
-                  <label for="il-o${i}">${esc(o.label)}（+${Number(o.price).toLocaleString()}円）</label>
-                </div>`).join("")}
-              ${il.roughEnabled ? `<div class="sim-opt"><input type="checkbox" id="il-rough"><label for="il-rough">${esc(il.roughLabel || "ラフ追加（総額の1/4）")}</label></div>` : ""}
-            </div>
-          </div>
-          <div class="sim-result">
-            <span class="sim-total-label">目安の合計金額</span>
-            <span class="sim-total" id="il-total">¥0</span>
-          </div>
+          <div class="sim-group"><span class="sim-label">〇 基本料金</span><div class="sim-options">
+            ${(il.baseOptions || []).map((b, i) => `<div class="sim-opt"><input type="radio" name="il-base" id="il-b${i}" value="${esc(b.label)}" data-price="${b.price}" ${i === 0 ? "checked" : ""}><label for="il-b${i}">${esc(b.label)}（${Number(b.price).toLocaleString()}円）</label></div>`).join("")}
+          </div></div>
+          <div class="sim-group"><span class="sim-label">〇 追加料金</span><div class="sim-options">
+            ${(il.addOptions || []).map((o, i) => `<div class="sim-opt"><input type="checkbox" class="il-opt" id="il-o${i}" value="${esc(o.label)}" data-price="${o.price}"><label for="il-o${i}">${esc(o.label)}（+${Number(o.price).toLocaleString()}円）</label></div>`).join("")}
+            ${il.roughEnabled ? `<div class="sim-opt"><input type="checkbox" id="il-rough"><label for="il-rough">${esc(il.roughLabel || "ラフ追加（総額の1/4）")}</label></div>` : ""}
+          </div></div>
+          <div class="sim-result"><span class="sim-total-label">目安の合計金額</span><span class="sim-total" id="il-total">¥0</span></div>
           <p class="sim-note" id="il-rough-note"></p>
         </div>
-        <div class="template-box">
-          <div class="template-head"><h3>ご依頼テンプレート（イラスト）</h3><button class="copy-btn" onclick="copyText('il-template', this)">コピーする</button></div>
-          <pre id="il-template">${esc(il.template || "")}</pre>
-        </div>
-        <div class="notes-box">
-          <h3>ご依頼にあたってのお願い</h3>
-          <ul class="notes-list">${(il.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul>
-        </div>`;
+        <div class="template-box"><div class="template-head"><h3>ご依頼テンプレート（イラスト）</h3><button class="copy-btn" onclick="copyText('il-template', this)">コピーする</button></div><pre id="il-template">${esc(il.template || "")}</pre></div>
+        <div class="notes-box"><h3>ご依頼にあたってのお願い</h3><ul class="notes-list">${(il.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
       panel.querySelectorAll("input").forEach(el => el.addEventListener("change", calcIllust));
       calcIllust();
     }
 
     function calcIllust() {
-      const base = document.querySelector('input[name="il-base"]:checked');
-      if (!base) return;
+      const base = document.querySelector('input[name="il-base"]:checked'); if (!base) return;
       let subtotal = Number(base.dataset.price) || 0;
       document.querySelectorAll(".il-opt:checked").forEach(o => subtotal += Number(o.dataset.price) || 0);
       const rough = document.getElementById("il-rough");
       let total = subtotal;
       const noteEl = document.getElementById("il-rough-note");
-      if (rough && rough.checked) {
-        const fee = Math.round(subtotal / 4);
-        total += fee;
-        noteEl.textContent = `※ラフ追加（¥${subtotal.toLocaleString()} ÷ 4 ＝ +¥${fee.toLocaleString()}）が含まれています。`;
-      } else {
-        noteEl.textContent = "";
-      }
+      if (rough && rough.checked) { const fee = Math.round(subtotal / 4); total += fee; noteEl.textContent = `※ラフ追加（¥${subtotal.toLocaleString()} ÷ 4 ＝ +¥${fee.toLocaleString()}）が含まれています。`; }
+      else { noteEl.textContent = ""; }
       document.getElementById("il-total").textContent = "¥" + total.toLocaleString();
     }
 
@@ -392,37 +339,18 @@
       const panel = document.getElementById("est-live2d");
       panel.innerHTML = `
         <div class="sim-box">
-          <div class="sim-group">
-            <span class="sim-label">〇 基本料金</span>
-            <div class="sim-options">
-              <div class="sim-opt"><input type="radio" name="l2d-base" id="l2d-b0" checked><label for="l2d-b0">${esc(l2d.baseLabel || "基本一式")}（${Number(l2d.basePrice || 0).toLocaleString()}円〜）</label></div>
-              ${(l2d.bringDiscount || 0) > 0 ? `<div class="sim-opt"><input type="checkbox" id="l2d-bring"><label for="l2d-bring">キャラデザご持参（-${Number(l2d.bringDiscount).toLocaleString()}円）</label></div>` : ""}
-            </div>
-          </div>
-          <div class="sim-group">
-            <span class="sim-label">〇 追加料金</span>
-            <div class="sim-options">
-              ${(l2d.addOptions || []).map((o, i) => `
-                <div class="sim-opt">
-                  <input type="checkbox" class="l2d-opt" id="l2d-o${i}" data-price="${o.price}">
-                  <label for="l2d-o${i}">${esc(o.label)}（+${Number(o.price).toLocaleString()}円〜）</label>
-                </div>`).join("")}
-            </div>
-          </div>
-          <div class="sim-result">
-            <span class="sim-total-label">目安の合計金額</span>
-            <span class="sim-total" id="l2d-total">¥0〜</span>
-          </div>
+          <div class="sim-group"><span class="sim-label">〇 基本料金</span><div class="sim-options">
+            <div class="sim-opt"><input type="radio" name="l2d-base" id="l2d-b0" checked><label for="l2d-b0">${esc(l2d.baseLabel || "基本一式")}（${Number(l2d.basePrice || 0).toLocaleString()}円〜）</label></div>
+            ${(l2d.bringDiscount || 0) > 0 ? `<div class="sim-opt"><input type="checkbox" id="l2d-bring"><label for="l2d-bring">キャラデザご持参（-${Number(l2d.bringDiscount).toLocaleString()}円）</label></div>` : ""}
+          </div></div>
+          <div class="sim-group"><span class="sim-label">〇 追加料金</span><div class="sim-options">
+            ${(l2d.addOptions || []).map((o, i) => `<div class="sim-opt"><input type="checkbox" class="l2d-opt" id="l2d-o${i}" data-price="${o.price}"><label for="l2d-o${i}">${esc(o.label)}（+${Number(o.price).toLocaleString()}円〜）</label></div>`).join("")}
+          </div></div>
+          <div class="sim-result"><span class="sim-total-label">目安の合計金額</span><span class="sim-total" id="l2d-total">¥0〜</span></div>
           <p class="sim-note">${esc(l2d.note || "")}</p>
         </div>
-        <div class="template-box">
-          <div class="template-head"><h3>ご依頼テンプレート（Live2D）</h3><button class="copy-btn" onclick="copyText('l2d-template', this)">コピーする</button></div>
-          <pre id="l2d-template">${esc(l2d.template || "")}</pre>
-        </div>
-        <div class="notes-box">
-          <h3>ご依頼にあたってのお願い</h3>
-          <ul class="notes-list">${(l2d.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul>
-        </div>`;
+        <div class="template-box"><div class="template-head"><h3>ご依頼テンプレート（Live2D）</h3><button class="copy-btn" onclick="copyText('l2d-template', this)">コピーする</button></div><pre id="l2d-template">${esc(l2d.template || "")}</pre></div>
+        <div class="notes-box"><h3>ご依頼にあたってのお願い</h3><ul class="notes-list">${(l2d.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
       panel.querySelectorAll("input").forEach(el => el.addEventListener("change", calcLive2d));
       calcLive2d();
     }
@@ -436,23 +364,14 @@
       document.getElementById("l2d-total").textContent = "¥" + total.toLocaleString() + "〜";
     }
 
-    function esc(s) {
-      return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-    }
-
     const overlay = document.getElementById("intro-overlay");
     let introDone = false;
-    function finishIntro() {
-      if (introDone) return;
-      introDone = true;
-      overlay.classList.add("is-hidden");
-      document.body.classList.add("is-ready");
-    }
+    function finishIntro() { if (introDone) return; introDone = true; overlay.classList.add("is-hidden"); document.body.classList.add("is-ready"); }
     window.addEventListener("load", () => {
       requestAnimationFrame(() => requestAnimationFrame(() => { if (!introDone) overlay.classList.add("is-loading"); }));
       setTimeout(() => { if (!introDone) overlay.classList.add("is-expand"); }, 850);
       setTimeout(finishIntro, 1300);
-      document.querySelectorAll(".marquee-track video").forEach(v => { v.muted = true; v.play().catch(() => {}); });
+      document.querySelectorAll("video").forEach(v => { v.muted = true; v.play().catch(() => {}); });
     });
 
     const tabBtns = document.querySelectorAll(".tab-btn");
@@ -472,14 +391,21 @@
       document.getElementById("est-live2d").classList.toggle("is-active", type === "live2d");
     }
 
-    function openModal(card) {
-      const img = card.querySelector("img");
-      if (!img) return;
-      document.getElementById("modal-img").src = img.src;
-      document.getElementById("modal-title").textContent = card.querySelector(".work-title").textContent;
-      document.getElementById("modal-meta").textContent = card.querySelector(".work-meta").textContent;
+    function openModalFromData(kind, src, title, meta, loop = true) {
+      const box = document.getElementById("modal-media");
+      box.innerHTML = kind === "video"
+        ? `<video src="${esc(src)}" autoplay ${loop ? "loop" : ""} muted playsinline controls></video>`
+        : `<img src="${esc(src)}" alt="${esc(title)}">`;
+      const mediaEl = box.querySelector("img, video");
+      if (mediaEl) {
+        attachFallback(mediaEl);
+        if (mediaEl.tagName === "VIDEO") { mediaEl.muted = true; mediaEl.play().catch(() => {}); }
+      }
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-meta").textContent = meta;
       document.getElementById("modal").classList.add("active");
     }
+    function closeModal() { document.getElementById("modal").classList.remove("active"); document.getElementById("modal-media").innerHTML = ""; }
 
     function copyText(id, btn) {
       navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => {
