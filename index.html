@@ -107,8 +107,8 @@
     .coming-soon-en { font-family: "Shippori Mincho", serif; font-size: 1.45rem; font-weight: 500; letter-spacing: 0.22em; color: var(--accent); margin-bottom: 10px; }
     .coming-soon-ja { font-size: 0.86rem; color: var(--text-sub); line-height: 1.9; white-space: pre-line; }
 
-    .sub-tabs { display: flex; justify-content: center; gap: 10px; margin: 22px 0 28px; }
-    .sub-tab-btn { padding: 8px 28px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 0.86rem; cursor: pointer; }
+    .sub-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 28px; }
+    .sub-tab-btn { padding: 8px 22px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 0.86rem; cursor: pointer; }
     .sub-tab-btn.is-active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); font-weight: 500; }
     .estimate-panel { display: none; }
     .estimate-panel.is-active { display: block; }
@@ -351,6 +351,7 @@
           </div></div>
           <div class="sim-result"><span class="sim-total-label">目安の合計金額</span><span class="sim-total" id="il-total">¥0</span></div>
           <p class="sim-note" id="il-rough-note"></p>
+          ${il.note ? `<p class="sim-note">${esc(il.note)}</p>` : ""}
         </div>
         <div class="template-box"><div class="template-head"><h3>ご依頼テンプレート（イラスト）</h3><button class="copy-btn" onclick="copyText('il-template', this)">コピーする</button></div><pre id="il-template">${esc(il.template || "")}</pre></div>
         <div class="notes-box"><h3>ご依頼にあたってのお願い</h3><ul class="notes-list">${(il.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
@@ -370,34 +371,82 @@
       document.getElementById("il-total").textContent = "¥" + total.toLocaleString();
     }
 
-    function renderLive2dEstimate() {
+    function getLive2dConfig(key) {
       const l2d = (D.estimates && D.estimates.live2d) || {};
-      const panel = document.getElementById("est-live2d");
-      panel.innerHTML = `
-        <div class="sim-box">
-          <div class="sim-group"><span class="sim-label">〇 基本料金</span><div class="sim-options">
-            <div class="sim-opt"><input type="radio" name="l2d-base" id="l2d-b0" checked><label for="l2d-b0">${esc(l2d.baseLabel || "基本一式")}（${Number(l2d.basePrice || 0).toLocaleString()}円〜）</label></div>
-            ${(l2d.bringDiscount || 0) > 0 ? `<div class="sim-opt"><input type="checkbox" id="l2d-bring"><label for="l2d-bring">キャラデザご持参（-${Number(l2d.bringDiscount).toLocaleString()}円）</label></div>` : ""}
-          </div></div>
-          <div class="sim-group"><span class="sim-label">〇 追加料金</span><div class="sim-options">
-            ${(l2d.addOptions || []).map((o, i) => `<div class="sim-opt"><input type="checkbox" class="l2d-opt" id="l2d-o${i}" data-price="${o.price}"><label for="l2d-o${i}">${esc(o.label)}（+${Number(o.price).toLocaleString()}円〜）</label></div>`).join("")}
-          </div></div>
-          <div class="sim-result"><span class="sim-total-label">目安の合計金額</span><span class="sim-total" id="l2d-total">¥0〜</span></div>
-          <p class="sim-note">${esc(l2d.note || "")}</p>
-        </div>
-        <div class="template-box"><div class="template-head"><h3>ご依頼テンプレート（Live2D）</h3><button class="copy-btn" onclick="copyText('l2d-template', this)">コピーする</button></div><pre id="l2d-template">${esc(l2d.template || "")}</pre></div>
-        <div class="notes-box"><h3>ご依頼にあたってのお願い</h3><ul class="notes-list">${(l2d.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
-      panel.querySelectorAll("input").forEach(el => el.addEventListener("change", calcLive2d));
-      calcLive2d();
+      if (l2d[key]) return l2d[key];
+      if (key === "vmodel") {
+        return {
+          comingSoon: false,
+          basePrice: l2d.basePrice ?? 50000,
+          baseLabel: l2d.baseLabel || "基本一式",
+          bringDiscount: l2d.bringDiscount ?? 6000,
+          addOptions: l2d.addOptions || [],
+          note: l2d.note || "",
+          template: l2d.template || "",
+          notes: l2d.notes || []
+        };
+      }
+      return { comingSoon: true, comingSoonText: "現在準備中です。", basePrice: 0, baseLabel: "基本一式", bringDiscount: 0, addOptions: [], note: "", template: "", notes: [] };
     }
 
-    function calcLive2d() {
+    let currentSiteLive2dSub = "vmodel";
+
+    function renderLive2dEstimate() {
       const l2d = (D.estimates && D.estimates.live2d) || {};
-      let total = Number(l2d.basePrice) || 0;
+      currentSiteLive2dSub = l2d.activeSubTab || "vmodel";
+      const subTabs = [
+        { key: "vmodel", label: "Vモデル特化" },
+        { key: "illust_live2d", label: "イラスト×Live2D" },
+        { key: "overlay", label: "配信用オーバーレイ" }
+      ];
+      const cur = getLive2dConfig(currentSiteLive2dSub);
+
+      const panel = document.getElementById("est-live2d");
+      panel.innerHTML = `
+        <div class="sub-tabs" style="margin-top:0;">
+          ${subTabs.map(st => `<button class="sub-tab-btn ${currentSiteLive2dSub === st.key ? "is-active" : ""}" onclick="switchSiteLive2dSub('${st.key}')">${st.label}</button>`).join("")}
+        </div>
+        ${cur.comingSoon ? `
+          <div class="coming-soon-box" style="margin-bottom:28px;">
+            <div class="coming-soon-en">Coming Soon</div>
+            <p class="coming-soon-ja">${esc(cur.comingSoonText || "現在、料金目安・テンプレートを準備中です。")}</p>
+          </div>
+        ` : `
+          <div class="sim-box">
+            <div class="sim-group"><span class="sim-label">〇 基本料金</span><div class="sim-options">
+              <div class="sim-opt"><input type="radio" name="l2d-base" id="l2d-b0" checked><label for="l2d-b0">${esc(cur.baseLabel || "基本一式")}（${Number(cur.basePrice || 0).toLocaleString()}円〜）</label></div>
+              ${(cur.bringDiscount || 0) > 0 ? `<div class="sim-opt"><input type="checkbox" id="l2d-bring"><label for="l2d-bring">キャラデザご持参（-${Number(cur.bringDiscount).toLocaleString()}円）</label></div>` : ""}
+            </div></div>
+            <div class="sim-group"><span class="sim-label">〇 追加料金</span><div class="sim-options">
+              ${(cur.addOptions || []).map((o, i) => `<div class="sim-opt"><input type="checkbox" class="l2d-opt" id="l2d-o${i}" data-price="${o.price}"><label for="l2d-o${i}">${esc(o.label)}（+${Number(o.price).toLocaleString()}円〜）</label></div>`).join("")}
+            </div></div>
+            <div class="sim-result"><span class="sim-total-label">目安の合計金額</span><span class="sim-total" id="l2d-total">¥0〜</span></div>
+            <p class="sim-note">${esc(cur.note || "")}</p>
+          </div>
+          <div class="template-box"><div class="template-head"><h3>ご依頼テンプレート（Live2D）</h3><button class="copy-btn" onclick="copyText('l2d-template', this)">コピーする</button></div><pre id="l2d-template">${esc(cur.template || "")}</pre></div>
+          <div class="notes-box"><h3>ご依頼にあたってのお願い</h3><ul class="notes-list">${(cur.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>
+        `}`;
+
+      if (!cur.comingSoon) {
+        panel.querySelectorAll("input").forEach(el => el.addEventListener("change", () => calcLive2d(cur)));
+        calcLive2d(cur);
+      }
+    }
+
+    function switchSiteLive2dSub(key) {
+      if (!D.estimates) D.estimates = {};
+      if (!D.estimates.live2d) D.estimates.live2d = {};
+      D.estimates.live2d.activeSubTab = key;
+      renderLive2dEstimate();
+    }
+
+    function calcLive2d(cur) {
+      let total = Number(cur.basePrice) || 0;
       const bring = document.getElementById("l2d-bring");
-      if (bring && bring.checked) total -= Number(l2d.bringDiscount) || 0;
+      if (bring && bring.checked) total -= Number(cur.bringDiscount) || 0;
       document.querySelectorAll(".l2d-opt:checked").forEach(o => total += Number(o.dataset.price) || 0);
-      document.getElementById("l2d-total").textContent = "¥" + total.toLocaleString() + "〜";
+      const totalEl = document.getElementById("l2d-total");
+      if (totalEl) totalEl.textContent = "¥" + total.toLocaleString() + "〜";
     }
 
     const overlay = document.getElementById("intro-overlay");
@@ -425,7 +474,7 @@
     }
 
     function switchEstimateTab(type, btn) {
-      document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("is-active"));
+      document.querySelectorAll("#estimate > .sub-tabs .sub-tab-btn").forEach(b => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       document.getElementById("est-illust").classList.toggle("is-active", type === "illust");
       document.getElementById("est-live2d").classList.toggle("is-active", type === "live2d");
