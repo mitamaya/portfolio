@@ -97,28 +97,8 @@
 
     .live2d-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: start; }
     .live2d-grid .work-card { display: block; width: 100%; margin-bottom: 0; }
-   .live2d-thumb,
-   .live2d-video {
-     width: 100%;
-     height: auto;
-     max-height: 520px; /* 縦長動画が長すぎるときの上限（不要なら削除可） */
-     object-fit: contain;
-     background: var(--accent-soft);
-     display: block;
-   }
-
-   .live2d-wip-box {
-     width: 100%;
-     min-height: 220px;
-     padding: 24px 16px;
-     background: var(--bg);
-     border-bottom: 1px solid var(--line);
-     display: flex;
-     flex-direction: column;
-     align-items: center;
-     justify-content: center;
-     gap: 6px;
-   }
+    .live2d-thumb, .live2d-video { width: 100%; height: auto; max-height: 520px; object-fit: contain; background: var(--accent-soft); display: block; }
+    .live2d-wip-box { width: 100%; min-height: 220px; padding: 24px 16px; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
     .wip-en { font-family: "Shippori Mincho", serif; font-size: 1rem; letter-spacing: 0.18em; color: var(--accent); }
     .wip-ja { font-size: 0.78rem; color: var(--text-sub); }
     @media (max-width: 768px) { .live2d-grid { grid-template-columns: 1fr; gap: 16px; } }
@@ -190,6 +170,7 @@
     <button class="tab-btn" data-tab="illustration">イラスト</button>
     <button class="tab-btn" data-tab="live2d">Live2D</button>
     <button class="tab-btn" data-tab="shop">既製品販売</button>
+    <span id="custom-tab-btns" style="display:contents;"></span>
     <button class="tab-btn" data-tab="estimate">目安・テンプレ</button>
   </nav>
 
@@ -213,6 +194,8 @@
       <p class="section-lead" id="shop-lead"></p>
       <div class="coming-soon-box"><div class="coming-soon-en" id="shop-en"></div><p class="coming-soon-ja" id="shop-ja"></p></div>
     </section>
+
+    <div id="custom-sections"></div>
 
     <section id="estimate" data-category="estimate" style="border-bottom: none;">
       <h2 class="section-title">料金目安・見積もりテンプレート</h2>
@@ -251,16 +234,9 @@
         else if (src.startsWith("videos/")) nextSrc = src.slice(7);
         if (!nextSrc) return;
         el.src = nextSrc;
-        if (el.tagName === "VIDEO") {
-          el.load();
-          el.play().catch(() => {});
-        }
+        if (el.tagName === "VIDEO") { el.load(); el.play().catch(() => {}); }
       };
       el.addEventListener("error", handleError);
-      if (el.tagName === "VIDEO") {
-        const source = el.querySelector("source");
-        if (source) source.addEventListener("error", handleError);
-      }
     }
 
     function renderSite() {
@@ -317,8 +293,48 @@
       document.getElementById("shop-en").textContent = sh.comingSoonEn || "Coming Soon";
       document.getElementById("shop-ja").textContent = sh.comingSoonJa || "";
 
+      renderCustomTabs();
       renderIllustEstimate();
       renderLive2dEstimate();
+      bindTabButtons();
+    }
+
+    function renderCustomTabs() {
+      const list = Array.isArray(D.customTabs) ? D.customTabs : [];
+      const btnWrap = document.getElementById("custom-tab-btns");
+      const secWrap = document.getElementById("custom-sections");
+      btnWrap.innerHTML = list.map(t => `<button class="tab-btn" data-tab="${esc(t.id)}">${esc(t.label)}</button>`).join("");
+
+      secWrap.innerHTML = list.map(t => {
+        if (t.type === "text") {
+          return `
+            <section id="${esc(t.id)}" data-category="${esc(t.id)}" class="is-hidden-by-tab">
+              <h2 class="section-title">${esc(t.label)}</h2>
+              ${t.lead ? `<p class="section-lead">${esc(t.lead)}</p>` : ""}
+              <div class="notes-box" style="white-space:pre-line;">${esc(t.body || "")}</div>
+            </section>`;
+        }
+        const items = Array.isArray(t.items) ? t.items : [];
+        return `
+          <section id="${esc(t.id)}" data-category="${esc(t.id)}" class="is-hidden-by-tab">
+            <h2 class="section-title">${esc(t.label)}</h2>
+            ${t.lead ? `<p class="section-lead">${esc(t.lead)}</p>` : ""}
+            <div class="gallery-grid">
+              ${items.map(w => `
+                <article class="work-card ${w.extra ? "is-extra" : ""}" onclick="openModalFromData('${isVideoSrc(w.src) ? "video" : "image"}', '${esc(w.src)}', '${esc(w.title)}', '${esc(w.meta)}')">
+                  ${isVideoSrc(w.src)
+                    ? `<video src="${esc(w.src)}" class="work-thumb" autoplay loop muted playsinline preload="metadata"></video>`
+                    : `<img src="${esc(w.src)}" alt="${esc(w.title)}" class="work-thumb">`}
+                  <div class="work-info"><h3 class="work-title">${esc(w.title || "無題")}</h3><p class="work-meta">${esc(w.meta || "")}</p></div>
+                </article>`).join("")}
+            </div>
+          </section>`;
+      }).join("");
+
+      secWrap.querySelectorAll("img, video").forEach(el => {
+        attachFallback(el);
+        if (el.tagName === "VIDEO") { el.muted = true; el.play().catch(() => {}); }
+      });
     }
 
     function renderIllustEstimate() {
@@ -394,15 +410,19 @@
       document.querySelectorAll("video").forEach(v => { v.muted = true; v.play().catch(() => {}); });
     });
 
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const sections = document.querySelectorAll("main section");
     function switchTab(target) {
-      tabBtns.forEach(b => b.classList.toggle("is-active", b.dataset.tab === target));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("is-active", b.dataset.tab === target));
       document.body.classList.toggle("view-all", target === "all");
-      sections.forEach(sec => sec.classList.toggle("is-hidden-by-tab", !(target === "all" || sec.dataset.category === target)));
+      document.querySelectorAll("main section").forEach(sec => {
+        sec.classList.toggle("is-hidden-by-tab", !(target === "all" || sec.dataset.category === target));
+      });
       document.getElementById("tab-nav").scrollIntoView({ behavior: "smooth" });
     }
-    tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    function bindTabButtons() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.onclick = () => switchTab(btn.dataset.tab);
+      });
+    }
 
     function switchEstimateTab(type, btn) {
       document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("is-active"));
